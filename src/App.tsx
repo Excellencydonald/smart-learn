@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen, Brain, Menu, X, Home, GraduationCap,
@@ -46,406 +45,101 @@ const starter: Profile = {
   selected: []
 };
 
-/*
-  Starter question bank.
-  These are practice questions, not official examination past questions.
-  More class-specific questions can be added in later content updates.
-*/
 const questionBank: Record<string, Question[]> = {
   "Mathematics": [
-    {
-      question: "What is 25 + 17?",
-      options: ["32", "42", "52", "40"],
-      answer: 1,
-      explanation: "25 + 17 = 42."
-    },
-    {
-      question: "What is 8 × 7?",
-      options: ["54", "56", "64", "48"],
-      answer: 1,
-      explanation: "Multiplying 8 by 7 gives 56."
-    },
-    {
-      question: "What is half of 90?",
-      options: ["40", "35", "45", "50"],
-      answer: 2,
-      explanation: "Half means dividing by 2. 90 ÷ 2 = 45."
-    },
-    {
-      question: "Which of these is an even number?",
-      options: ["13", "17", "21", "24"],
-      answer: 3,
-      explanation: "24 is divisible by 2 without a remainder."
-    },
-    {
-      question: "What is 100 - 36?",
-      options: ["64", "74", "66", "54"],
-      answer: 0,
-      explanation: "100 - 36 = 64."
-    }
+    { question: "What is 25 + 17?", options: ["32", "42", "52", "40"], answer: 1, explanation: "25 + 17 = 42." },
+    { question: "What is 8 × 7?", options: ["54", "56", "64", "48"], answer: 1, explanation: "Multiplying 8 by 7 gives 56." },
+    { question: "What is half of 90?", options: ["40", "35", "45", "50"], answer: 2, explanation: "Half means dividing by 2. 90 ÷ 2 = 45." },
+    { question: "Which of these is an even number?", options: ["13", "17", "21", "24"], answer: 3, explanation: "24 is divisible by 2 without a remainder." },
+    { question: "What is 100 - 36?", options: ["64", "74", "66", "54"], answer: 0, explanation: "100 - 36 = 64." }
   ],
 
   "English Studies": [
-    {
-      question: "Which word is a noun?",
-      options: ["Quickly", "Beautiful", "Teacher", "Run"],
-      answer: 2,
-      explanation: "A noun names a person, place, animal or thing. Teacher names a person."
-    },
-    {
-      question: "Choose the correct plural of 'child'.",
-      options: ["Childs", "Children", "Childes", "Childrens"],
-      answer: 1,
-      explanation: "The correct plural form of child is children."
-    },
-    {
-      question: "Which word is the opposite of 'ancient'?",
-      options: ["Old", "Historic", "Modern", "Past"],
-      answer: 2,
-      explanation: "Modern means relating to the present or recent times."
-    },
-    {
-      question: "Choose the correctly spelt word.",
-      options: ["Beautiful", "Beutiful", "Beautifull", "Beautifal"],
-      answer: 0,
-      explanation: "Beautiful is the correct spelling."
-    },
-    {
-      question: "Which punctuation mark ends a direct question?",
-      options: ["Full stop", "Comma", "Question mark", "Colon"],
-      answer: 2,
-      explanation: "A question mark is used at the end of a direct question."
-    }
+    { question: "Which word is a noun?", options: ["Quickly", "Beautiful", "Teacher", "Run"], answer: 2, explanation: "A noun names a person, place, animal or thing. Teacher names a person." },
+    { question: "Choose the correct plural of 'child'.", options: ["Childs", "Children", "Childes", "Childrens"], answer: 1, explanation: "The correct plural form of child is children." },
+    { question: "Which word is the opposite of 'ancient'?", options: ["Old", "Historic", "Modern", "Past"], answer: 2, explanation: "Modern means relating to the present or recent times." },
+    { question: "Choose the correctly spelt word.", options: ["Beautiful", "Beutiful", "Beautifull", "Beautifal"], answer: 0, explanation: "Beautiful is the correct spelling." },
+    { question: "Which punctuation mark ends a direct question?", options: ["Full stop", "Comma", "Question mark", "Colon"], answer: 2, explanation: "A question mark is used at the end of a direct question." }
   ],
 
   "English Language": [
-    {
-      question: "Which word is a noun?",
-      options: ["Quickly", "Beautiful", "Teacher", "Run"],
-      answer: 2,
-      explanation: "A noun names a person, place, animal or thing."
-    },
-    {
-      question: "Choose the correct plural of 'child'.",
-      options: ["Childs", "Children", "Childes", "Childrens"],
-      answer: 1,
-      explanation: "The correct plural form is children."
-    },
-    {
-      question: "Which word is the opposite of 'ancient'?",
-      options: ["Old", "Historic", "Modern", "Past"],
-      answer: 2,
-      explanation: "Modern means relating to the present or recent times."
-    },
-    {
-      question: "Choose the correctly spelt word.",
-      options: ["Beautiful", "Beutiful", "Beautifull", "Beautifal"],
-      answer: 0,
-      explanation: "Beautiful is the correct spelling."
-    },
-    {
-      question: "Which punctuation mark ends a direct question?",
-      options: ["Full stop", "Comma", "Question mark", "Colon"],
-      answer: 2,
-      explanation: "A question mark ends a direct question."
-    }
+    { question: "Which word is a noun?", options: ["Quickly", "Beautiful", "Teacher", "Run"], answer: 2, explanation: "A noun names a person, place, animal or thing." },
+    { question: "Choose the correct plural of 'child'.", options: ["Childs", "Children", "Childes", "Childrens"], answer: 1, explanation: "The correct plural form is children." },
+    { question: "Which word is the opposite of 'ancient'?", options: ["Old", "Historic", "Modern", "Past"], answer: 2, explanation: "Modern means relating to the present or recent times." },
+    { question: "Choose the correctly spelt word.", options: ["Beautiful", "Beutiful", "Beautifull", "Beautifal"], answer: 0, explanation: "Beautiful is the correct spelling." },
+    { question: "Which punctuation mark ends a direct question?", options: ["Full stop", "Comma", "Question mark", "Colon"], answer: 2, explanation: "A question mark ends a direct question." }
   ],
 
   "Basic Science": [
-    {
-      question: "Which organ pumps blood around the human body?",
-      options: ["Lungs", "Heart", "Kidney", "Stomach"],
-      answer: 1,
-      explanation: "The heart pumps blood around the body."
-    },
-    {
-      question: "Which of these is a source of light?",
-      options: ["Stone", "Moon", "Sun", "Book"],
-      answer: 2,
-      explanation: "The Sun produces its own light."
-    },
-    {
-      question: "What do green plants need for photosynthesis?",
-      options: ["Sunlight", "Plastic", "Petrol", "Sand only"],
-      answer: 0,
-      explanation: "Plants use light energy, water and carbon dioxide during photosynthesis."
-    },
-    {
-      question: "Which state of matter has a fixed shape?",
-      options: ["Gas", "Liquid", "Solid", "Vapour"],
-      answer: 2,
-      explanation: "A solid has a definite shape and volume."
-    },
-    {
-      question: "Which planet is known as the Red Planet?",
-      options: ["Venus", "Mars", "Jupiter", "Mercury"],
-      answer: 1,
-      explanation: "Mars is commonly called the Red Planet."
-    }
+    { question: "Which organ pumps blood around the human body?", options: ["Lungs", "Heart", "Kidney", "Stomach"], answer: 1, explanation: "The heart pumps blood around the body." },
+    { question: "Which of these is a source of light?", options: ["Stone", "Moon", "Sun", "Book"], answer: 2, explanation: "The Sun produces its own light." },
+    { question: "What do green plants need for photosynthesis?", options: ["Sunlight", "Plastic", "Petrol", "Sand only"], answer: 0, explanation: "Plants use light energy, water and carbon dioxide during photosynthesis." },
+    { question: "Which state of matter has a fixed shape?", options: ["Gas", "Liquid", "Solid", "Vapour"], answer: 2, explanation: "A solid has a definite shape and volume." },
+    { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Mercury"], answer: 1, explanation: "Mars is commonly called the Red Planet." }
   ],
 
   "Biology": [
-    {
-      question: "What is the basic structural unit of life?",
-      options: ["Tissue", "Organ", "Cell", "System"],
-      answer: 2,
-      explanation: "The cell is the basic structural and functional unit of life."
-    },
-    {
-      question: "Which organelle is responsible for photosynthesis?",
-      options: ["Nucleus", "Chloroplast", "Ribosome", "Mitochondrion"],
-      answer: 1,
-      explanation: "Chloroplasts contain chlorophyll and are the main site of photosynthesis."
-    },
-    {
-      question: "Which blood cells help the body fight infection?",
-      options: ["Red blood cells", "White blood cells", "Platelets", "Plasma"],
-      answer: 1,
-      explanation: "White blood cells help defend the body against infections."
-    },
-    {
-      question: "Which process produces two genetically similar daughter cells?",
-      options: ["Mitosis", "Meiosis", "Fertilisation", "Pollination"],
-      answer: 0,
-      explanation: "Mitosis produces two genetically similar daughter cells."
-    },
-    {
-      question: "Which gas do plants absorb during photosynthesis?",
-      options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
-      answer: 2,
-      explanation: "Plants absorb carbon dioxide for photosynthesis."
-    }
+    { question: "What is the basic structural unit of life?", options: ["Tissue", "Organ", "Cell", "System"], answer: 2, explanation: "The cell is the basic structural and functional unit of life." },
+    { question: "Which organelle is responsible for photosynthesis?", options: ["Nucleus", "Chloroplast", "Ribosome", "Mitochondrion"], answer: 1, explanation: "Chloroplasts contain chlorophyll and are the main site of photosynthesis." },
+    { question: "Which blood cells help the body fight infection?", options: ["Red blood cells", "White blood cells", "Platelets", "Plasma"], answer: 1, explanation: "White blood cells help defend the body against infections." },
+    { question: "Which process produces two genetically similar daughter cells?", options: ["Mitosis", "Meiosis", "Fertilisation", "Pollination"], answer: 0, explanation: "Mitosis produces two genetically similar daughter cells." },
+    { question: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: 2, explanation: "Plants absorb carbon dioxide for photosynthesis." }
   ],
 
   "Chemistry": [
-    {
-      question: "What is the chemical symbol for oxygen?",
-      options: ["Ox", "O", "Og", "On"],
-      answer: 1,
-      explanation: "The chemical symbol for oxygen is O."
-    },
-    {
-      question: "What is the pH of a neutral solution at room temperature?",
-      options: ["1", "5", "7", "14"],
-      answer: 2,
-      explanation: "A neutral solution has a pH of 7 at room temperature."
-    },
-    {
-      question: "Which particle has a negative electrical charge?",
-      options: ["Proton", "Neutron", "Electron", "Nucleus"],
-      answer: 2,
-      explanation: "Electrons carry a negative electrical charge."
-    },
-    {
-      question: "What is the chemical formula for water?",
-      options: ["CO2", "H2O", "O2", "NaCl"],
-      answer: 1,
-      explanation: "A water molecule contains two hydrogen atoms and one oxygen atom."
-    },
-    {
-      question: "Which of these is a noble gas?",
-      options: ["Sodium", "Chlorine", "Neon", "Calcium"],
-      answer: 2,
-      explanation: "Neon is a noble gas in Group 18 of the periodic table."
-    }
+    { question: "What is the chemical symbol for oxygen?", options: ["Ox", "O", "Og", "On"], answer: 1, explanation: "The chemical symbol for oxygen is O." },
+    { question: "What is the pH of a neutral solution at room temperature?", options: ["1", "5", "7", "14"], answer: 2, explanation: "A neutral solution has a pH of 7 at room temperature." },
+    { question: "Which particle has a negative electrical charge?", options: ["Proton", "Neutron", "Electron", "Nucleus"], answer: 2, explanation: "Electrons carry a negative electrical charge." },
+    { question: "What is the chemical formula for water?", options: ["CO2", "H2O", "O2", "NaCl"], answer: 1, explanation: "A water molecule contains two hydrogen atoms and one oxygen atom." },
+    { question: "Which of these is a noble gas?", options: ["Sodium", "Chlorine", "Neon", "Calcium"], answer: 2, explanation: "Neon is a noble gas in Group 18 of the periodic table." }
   ],
 
   "Physics": [
-    {
-      question: "What is the SI unit of force?",
-      options: ["Joule", "Newton", "Watt", "Pascal"],
-      answer: 1,
-      explanation: "Force is measured in newtons (N)."
-    },
-    {
-      question: "Which instrument measures temperature?",
-      options: ["Barometer", "Thermometer", "Ammeter", "Voltmeter"],
-      answer: 1,
-      explanation: "A thermometer is used to measure temperature."
-    },
-    {
-      question: "What is the approximate speed of light in a vacuum?",
-      options: ["300 m/s", "3,000 m/s", "300,000,000 m/s", "30,000 m/s"],
-      answer: 2,
-      explanation: "Light travels at approximately 3 × 10⁸ metres per second in a vacuum."
-    },
-    {
-      question: "Which form of energy is stored in a stretched spring?",
-      options: ["Chemical", "Elastic potential", "Sound", "Nuclear"],
-      answer: 1,
-      explanation: "A stretched spring stores elastic potential energy."
-    },
-    {
-      question: "What is the SI unit of electric current?",
-      options: ["Volt", "Ohm", "Ampere", "Watt"],
-      answer: 2,
-      explanation: "Electric current is measured in amperes (A)."
-    }
+    { question: "What is the SI unit of force?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1, explanation: "Force is measured in newtons (N)." },
+    { question: "Which instrument measures temperature?", options: ["Barometer", "Thermometer", "Ammeter", "Voltmeter"], answer: 1, explanation: "A thermometer is used to measure temperature." },
+    { question: "What is the approximate speed of light in a vacuum?", options: ["300 m/s", "3,000 m/s", "300,000,000 m/s", "30,000 m/s"], answer: 2, explanation: "Light travels at approximately 3 × 10⁸ metres per second in a vacuum." },
+    { question: "Which form of energy is stored in a stretched spring?", options: ["Chemical", "Elastic potential", "Sound", "Nuclear"], answer: 1, explanation: "A stretched spring stores elastic potential energy." },
+    { question: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Watt"], answer: 2, explanation: "Electric current is measured in amperes (A)." }
   ],
 
   "Geography": [
-    {
-      question: "What is the largest continent by land area?",
-      options: ["Africa", "Europe", "Asia", "Australia"],
-      answer: 2,
-      explanation: "Asia is the largest continent by land area."
-    },
-    {
-      question: "Which imaginary line divides Earth into Northern and Southern Hemispheres?",
-      options: ["Prime Meridian", "Equator", "Tropic of Cancer", "Arctic Circle"],
-      answer: 1,
-      explanation: "The Equator divides Earth into the Northern and Southern Hemispheres."
-    },
-    {
-      question: "What is the capital of Nigeria?",
-      options: ["Lagos", "Kano", "Abuja", "Ibadan"],
-      answer: 2,
-      explanation: "Abuja is the capital city of Nigeria."
-    },
-    {
-      question: "Which instrument measures rainfall?",
-      options: ["Rain gauge", "Thermometer", "Wind vane", "Compass"],
-      answer: 0,
-      explanation: "A rain gauge measures the amount of rainfall."
-    },
-    {
-      question: "Which ocean is the largest?",
-      options: ["Atlantic", "Indian", "Arctic", "Pacific"],
-      answer: 3,
-      explanation: "The Pacific Ocean is the largest ocean on Earth."
-    }
+    { question: "What is the largest continent by land area?", options: ["Africa", "Europe", "Asia", "Australia"], answer: 2, explanation: "Asia is the largest continent by land area." },
+    { question: "Which imaginary line divides Earth into Northern and Southern Hemispheres?", options: ["Prime Meridian", "Equator", "Tropic of Cancer", "Arctic Circle"], answer: 1, explanation: "The Equator divides Earth into the Northern and Southern Hemispheres." },
+    { question: "What is the capital of Nigeria?", options: ["Lagos", "Kano", "Abuja", "Ibadan"], answer: 2, explanation: "Abuja is the capital city of Nigeria." },
+    { question: "Which instrument measures rainfall?", options: ["Rain gauge", "Thermometer", "Wind vane", "Compass"], answer: 0, explanation: "A rain gauge measures the amount of rainfall." },
+    { question: "Which ocean is the largest?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: 3, explanation: "The Pacific Ocean is the largest ocean on Earth." }
   ],
 
   "Economics": [
-    {
-      question: "What is the basic economic problem caused by limited resources?",
-      options: ["Scarcity", "Inflation", "Trade", "Production"],
-      answer: 0,
-      explanation: "Scarcity occurs because resources are limited while human wants are many."
-    },
-    {
-      question: "What is the reward for labour?",
-      options: ["Rent", "Wages", "Interest", "Profit"],
-      answer: 1,
-      explanation: "Wages are the reward paid for labour."
-    },
-    {
-      question: "Which institution commonly issues a country's currency?",
-      options: ["Central bank", "School", "Hospital", "Market union"],
-      answer: 0,
-      explanation: "A country's central bank is generally responsible for issuing its currency."
-    },
-    {
-      question: "What is demand?",
-      options: ["A wish without ability to pay", "Willingness and ability to buy", "Only the supply of goods", "The cost of production"],
-      answer: 1,
-      explanation: "Demand refers to willingness and ability to buy a good or service at a given price."
-    },
-    {
-      question: "Which of these is a factor of production?",
-      options: ["Land", "Shopping", "Advertising only", "Consumption"],
-      answer: 0,
-      explanation: "Land is one of the traditional factors of production."
-    }
+    { question: "What is the basic economic problem caused by limited resources?", options: ["Scarcity", "Inflation", "Trade", "Production"], answer: 0, explanation: "Scarcity occurs because resources are limited while human wants are many." },
+    { question: "What is the reward for labour?", options: ["Rent", "Wages", "Interest", "Profit"], answer: 1, explanation: "Wages are the reward paid for labour." },
+    { question: "Which institution commonly issues a country's currency?", options: ["Central bank", "School", "Hospital", "Market union"], answer: 0, explanation: "A country's central bank is generally responsible for issuing its currency." },
+    { question: "What is demand?", options: ["A wish without ability to pay", "Willingness and ability to buy", "Only the supply of goods", "The cost of production"], answer: 1, explanation: "Demand refers to willingness and ability to buy a good or service at a given price." },
+    { question: "Which of these is a factor of production?", options: ["Land", "Shopping", "Advertising only", "Consumption"], answer: 0, explanation: "Land is one of the traditional factors of production." }
   ],
 
   "Civic Education": [
-    {
-      question: "What is the supreme law of a country?",
-      options: ["A school rule", "The constitution", "A newspaper", "A campaign poster"],
-      answer: 1,
-      explanation: "The constitution is the supreme law of a country."
-    },
-    {
-      question: "Which of these is a responsibility of a citizen?",
-      options: ["Breaking laws", "Obeying the law", "Destroying public property", "Ignoring others' rights"],
-      answer: 1,
-      explanation: "Citizens are expected to obey the laws of their country."
-    },
-    {
-      question: "What does democracy mean?",
-      options: ["Rule by the people", "Rule by one person only", "Rule by the army", "Rule without laws"],
-      answer: 0,
-      explanation: "Democracy is a system in which people participate in choosing their government."
-    },
-    {
-      question: "Which value encourages people to tell the truth?",
-      options: ["Dishonesty", "Integrity", "Violence", "Selfishness"],
-      answer: 1,
-      explanation: "Integrity includes honesty and strong moral principles."
-    },
-    {
-      question: "What is the main purpose of voting?",
-      options: ["To choose representatives", "To avoid responsibilities", "To stop education", "To break laws"],
-      answer: 0,
-      explanation: "Voting allows eligible citizens to choose their representatives or decide on public issues."
-    }
+    { question: "What is the supreme law of a country?", options: ["A school rule", "The constitution", "A newspaper", "A campaign poster"], answer: 1, explanation: "The constitution is the supreme law of a country." },
+    { question: "Which of these is a responsibility of a citizen?", options: ["Breaking laws", "Obeying the law", "Destroying public property", "Ignoring others' rights"], answer: 1, explanation: "Citizens are expected to obey the laws of their country." },
+    { question: "What does democracy mean?", options: ["Rule by the people", "Rule by one person only", "Rule by the army", "Rule without laws"], answer: 0, explanation: "Democracy is a system in which people participate in choosing their government." },
+    { question: "Which value encourages people to tell the truth?", options: ["Dishonesty", "Integrity", "Violence", "Selfishness"], answer: 1, explanation: "Integrity includes honesty and strong moral principles." },
+    { question: "What is the main purpose of voting?", options: ["To choose representatives", "To avoid responsibilities", "To stop education", "To break laws"], answer: 0, explanation: "Voting allows eligible citizens to choose their representatives or decide on public issues." }
   ],
 
   "Computer Studies": [
-    {
-      question: "What does CPU stand for?",
-      options: ["Central Processing Unit", "Computer Personal Utility", "Central Program User", "Control Power Unit"],
-      answer: 0,
-      explanation: "CPU means Central Processing Unit."
-    },
-    {
-      question: "Which device is used to enter text into a computer?",
-      options: ["Monitor", "Keyboard", "Speaker", "Projector"],
-      answer: 1,
-      explanation: "A keyboard is an input device used to enter text."
-    },
-    {
-      question: "Which of these is an example of an operating system?",
-      options: ["Windows", "Keyboard", "Mouse", "Printer"],
-      answer: 0,
-      explanation: "Windows is an operating system."
-    },
-    {
-      question: "What is the full meaning of URL?",
-      options: ["Uniform Resource Locator", "Universal Reading Link", "User Record List", "Unified Resource Level"],
-      answer: 0,
-      explanation: "URL means Uniform Resource Locator."
-    },
-    {
-      question: "Which device displays visual output?",
-      options: ["Microphone", "Scanner", "Monitor", "Keyboard"],
-      answer: 2,
-      explanation: "A monitor displays visual output from a computer."
-    }
+    { question: "What does CPU stand for?", options: ["Central Processing Unit", "Computer Personal Utility", "Central Program User", "Control Power Unit"], answer: 0, explanation: "CPU means Central Processing Unit." },
+    { question: "Which device is used to enter text into a computer?", options: ["Monitor", "Keyboard", "Speaker", "Projector"], answer: 1, explanation: "A keyboard is an input device used to enter text." },
+    { question: "Which of these is an example of an operating system?", options: ["Windows", "Keyboard", "Mouse", "Printer"], answer: 0, explanation: "Windows is an operating system." },
+    { question: "What is the full meaning of URL?", options: ["Uniform Resource Locator", "Universal Reading Link", "User Record List", "Unified Resource Level"], answer: 0, explanation: "URL means Uniform Resource Locator." },
+    { question: "Which device displays visual output?", options: ["Microphone", "Scanner", "Monitor", "Keyboard"], answer: 2, explanation: "A monitor displays visual output from a computer." }
   ],
 
   "Government": [
-    {
-      question: "Which arm of government makes laws?",
-      options: ["Executive", "Legislature", "Judiciary", "Civil service"],
-      answer: 1,
-      explanation: "The legislature is responsible for making laws."
-    },
-    {
-      question: "Which arm of government interprets laws?",
-      options: ["Judiciary", "Executive", "Legislature", "Electoral commission"],
-      answer: 0,
-      explanation: "The judiciary interprets laws and settles legal disputes."
-    },
-    {
-      question: "What is a constitution?",
-      options: ["A country's basic legal framework", "A shopping list", "A school timetable", "A sports rulebook"],
-      answer: 0,
-      explanation: "A constitution sets out the basic principles and structure of government."
-    },
-    {
-      question: "What is a major feature of democracy?",
-      options: ["Public participation", "No elections", "No laws", "One permanent ruler"],
-      answer: 0,
-      explanation: "Public participation is an important feature of democracy."
-    },
-    {
-      question: "Which level of government is closest to local communities?",
-      options: ["Federal", "State", "Local", "International"],
-      answer: 2,
-      explanation: "Local government is the level closest to local communities."
-    }
+    { question: "Which arm of government makes laws?", options: ["Executive", "Legislature", "Judiciary", "Civil service"], answer: 1, explanation: "The legislature is responsible for making laws." },
+    { question: "Which arm of government interprets laws?", options: ["Judiciary", "Executive", "Legislature", "Electoral commission"], answer: 0, explanation: "The judiciary interprets laws and settles legal disputes." },
+    { question: "What is a constitution?", options: ["A country's basic legal framework", "A shopping list", "A school timetable", "A sports rulebook"], answer: 0, explanation: "A constitution sets out the basic principles and structure of government." },
+    { question: "What is a major feature of democracy?", options: ["Public participation", "No elections", "No laws", "One permanent ruler"], answer: 0, explanation: "Public participation is an important feature of democracy." },
+    { question: "Which level of government is closest to local communities?", options: ["Federal", "State", "Local", "International"], answer: 2, explanation: "Local government is the level closest to local communities." }
   ]
 };
 
@@ -488,6 +182,7 @@ export default function App() {
   const [plan, setPlan] = useState(
     localStorage.getItem("sl-plan") || ""
   );
+
   const [tasks, setTasks] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem("sl-tasks") || "[]");
@@ -495,8 +190,8 @@ export default function App() {
       return [];
     }
   });
-  const [newTask, setNewTask] = useState("");
 
+  const [newTask, setNewTask] = useState("");
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizStarted, setQuizStarted] = useState(false);
   const [quizSubmitted, setQuizSubmitted] = useState(false);
@@ -507,11 +202,13 @@ export default function App() {
   );
 
   const quizQuestions = questionBank[subject] || [];
+
   const quizScore = quizQuestions.reduce(
     (total, question, index) =>
       total + (quizAnswers[index] === question.answer ? 1 : 0),
     0
   );
+
   const allAnswered = quizQuestions.every(
     (_, index) => quizAnswers[index] !== undefined
   );
@@ -575,6 +272,7 @@ export default function App() {
         subject || "your subject"
       }, write down what you already know and break the question into smaller steps. This built-in helper currently provides programmed study guidance, not live AI answers.`
     );
+
     setTutorQuestion("");
   }
 
@@ -588,6 +286,7 @@ export default function App() {
 
   function addTask() {
     if (!newTask.trim()) return;
+
     const next = [...tasks, newTask.trim()];
     setTasks(next);
     localStorage.setItem("sl-tasks", JSON.stringify(next));
@@ -625,6 +324,7 @@ export default function App() {
         </button>
 
         <div className="brandmark">S</div>
+
         <div className="brand">
           SMART <span>LEARN</span>
           <small>Learn at your pace</small>
@@ -696,14 +396,44 @@ export default function App() {
         <main className="main">
           {page === "Dashboard" && (
             <>
-              <section className="welcome">
-                <div>
-                  <p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+              {/* NEW GRAPHIC WELCOME BANNER */}
+              <section className="graphic-welcome">
+                <div className="welcome-copy">
+                  <span className="hero-label">
+                    YOUR PERSONAL LEARNING SPACE
+                  </span>
+
                   <h1>Welcome, {profile.name}!</h1>
-                  <p>Small steps every day lead to big progress.</p>
+
+                  <p>Learn smarter. Grow faster. Achieve more.</p>
+
+                  <button
+                    className="hero-button"
+                    onClick={() =>
+                      profile.selected.length
+                        ? openLearningArea(profile.selected[0])
+                        : nav("Departments")
+                    }
+                  >
+                    Start Learning <ChevronRight size={18} />
+                  </button>
+
+                  <div className="hero-decoration">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                  </div>
                 </div>
-                <div className="welcome-icon">
-                  <GraduationCap size={42} />
+
+                <div className="hero-illustration">
+                  <div className="hero-circle"></div>
+                  <div className="hero-book hero-book-one">📘</div>
+                  <div className="hero-book hero-book-two">📚</div>
+                  <div className="hero-student">🧑‍🎓</div>
+                  <div className="hero-trophy">🏆</div>
+                  <div className="hero-light">💡</div>
+                  <div className="hero-star hero-star-one">⭐</div>
+                  <div className="hero-star hero-star-two">✨</div>
                 </div>
               </section>
 
@@ -742,6 +472,7 @@ export default function App() {
                     <h2>My subjects</h2>
                     <p>Your selected learning subjects.</p>
                   </div>
+
                   <button className="textbtn" onClick={() => nav("Departments")}>
                     <Plus size={16} /> Manage
                   </button>
@@ -765,7 +496,9 @@ export default function App() {
                   <div className="empty">
                     <GraduationCap size={30} />
                     <b>No subjects selected yet</b>
-                    <p>Choose your department, class and the subjects you want to study.</p>
+                    <p>
+                      Choose your department, class and the subjects you want to study.
+                    </p>
                     <button className="primary" onClick={() => nav("Departments")}>
                       Choose subjects
                     </button>
@@ -800,21 +533,27 @@ export default function App() {
                         <span className="feature-icon"><FileText /></span>
                         <b>Lesson Notes</b>
                         <small>Read learning materials and explanations.</small>
-                        <span className="feature-link">Open notes <ChevronRight size={16} /></span>
+                        <span className="feature-link">
+                          Open notes <ChevronRight size={16} />
+                        </span>
                       </button>
 
                       <button className="feature" onClick={() => setModule("Quiz")}>
                         <span className="feature-icon"><ClipboardList /></span>
                         <b>Practice Quiz</b>
                         <small>Test your understanding with practice questions.</small>
-                        <span className="feature-link">Start quiz <ChevronRight size={16} /></span>
+                        <span className="feature-link">
+                          Start quiz <ChevronRight size={16} />
+                        </span>
                       </button>
 
                       <button className="feature" onClick={() => setModule("CBT")}>
                         <span className="feature-icon"><MonitorCheck /></span>
                         <b>CBT Practice</b>
                         <small>Practise in a computer-based test format.</small>
-                        <span className="feature-link">Open CBT <ChevronRight size={16} /></span>
+                        <span className="feature-link">
+                          Open CBT <ChevronRight size={16} />
+                        </span>
                       </button>
                     </div>
                   </>
@@ -826,6 +565,7 @@ export default function App() {
                       <b>{module}</b>
                       <p>{subject} · {profile.schoolClass}</p>
                     </div>
+
                     <button
                       className="textbtn"
                       onClick={() => {
@@ -918,6 +658,7 @@ export default function App() {
                               <b>
                                 Question {index + 1} of {quizQuestions.length}
                               </b>
+
                               <p style={{ fontSize: 16, fontWeight: 600 }}>
                                 {question.question}
                               </p>
@@ -970,12 +711,15 @@ export default function App() {
                                         {String.fromCharCode(65 + optionIndex)}.
                                       </span>
                                       <span style={{ flex: 1 }}>{option}</span>
+
                                       {quizSubmitted && correct && (
                                         <CheckCircle2 color="#16a34a" size={18} />
                                       )}
+
                                       {quizSubmitted && selected && !correct && (
                                         <X color="#dc2626" size={18} />
                                       )}
+
                                       {!quizSubmitted && selected && (
                                         <CheckCircle2 color="#1685ff" size={18} />
                                       )}
@@ -1054,7 +798,9 @@ export default function App() {
               <div className="page-heading">
                 <p className="eyebrow">PERSONALISE YOUR LEARNING</p>
                 <h1>My departments & subjects</h1>
-                <p>Select your school level, class and only the subjects you want to study.</p>
+                <p>
+                  Select your school level, class and only the subjects you want to study.
+                </p>
               </div>
 
               <section className="panel">
@@ -1146,6 +892,7 @@ export default function App() {
 
               <section className="panel tutor-panel">
                 <div className="tutor-avatar"><Brain /></div>
+
                 <div className="answer">
                   <b>Study helper</b>
                   <p>{tutorAnswer}</p>
@@ -1153,9 +900,14 @@ export default function App() {
 
                 <label>
                   Subject
-                  <select value={subject} onChange={(event) => setSubject(event.target.value)}>
+                  <select
+                    value={subject}
+                    onChange={(event) => setSubject(event.target.value)}
+                  >
                     <option value="">Choose a subject</option>
-                    {profile.selected.map((item) => <option key={item}>{item}</option>)}
+                    {profile.selected.map((item) => (
+                      <option key={item}>{item}</option>
+                    ))}
                   </select>
                 </label>
 
@@ -1169,8 +921,13 @@ export default function App() {
                   />
                 </label>
 
-                <button className="primary" onClick={askTutor}>Get study guidance</button>
-                <small className="muted">This version uses programmed guidance, not a live AI model.</small>
+                <button className="primary" onClick={askTutor}>
+                  Get study guidance
+                </button>
+
+                <small className="muted">
+                  This version uses programmed guidance, not a live AI model.
+                </small>
               </section>
             </>
           )}
@@ -1186,10 +943,14 @@ export default function App() {
               <section className="panel spelling-panel">
                 <div className="word-top">
                   <span className="pill">{currentWords.level} level</span>
-                  <span>{(wordIndex % sampleWords.length) + 1} of {sampleWords.length}</span>
+                  <span>
+                    {(wordIndex % sampleWords.length) + 1} of {sampleWords.length}
+                  </span>
                 </div>
 
-                <div className="word-hint">Listen to the word, then type its spelling.</div>
+                <div className="word-hint">
+                  Listen to the word, then type its spelling.
+                </div>
 
                 <button
                   className="listen"
@@ -1213,7 +974,9 @@ export default function App() {
                   placeholder="Type the spelling here"
                 />
 
-                <button className="primary" onClick={checkSpelling}>Check spelling</button>
+                <button className="primary" onClick={checkSpelling}>
+                  Check spelling
+                </button>
 
                 {spellResult && <div className="result">{spellResult}</div>}
 
@@ -1266,6 +1029,7 @@ export default function App() {
                     onKeyDown={(event) => event.key === "Enter" && addTask()}
                     placeholder="Add a study task"
                   />
+
                   <button className="primary" onClick={addTask}>
                     <Plus size={17} /> Add
                   </button>
@@ -1274,6 +1038,7 @@ export default function App() {
                 {tasks.map((task, index) => (
                   <div className="task" key={`${task}-${index}`}>
                     <span>{task}</span>
+
                     <button
                       className="iconbtn danger"
                       onClick={() => {
@@ -1298,4 +1063,4 @@ export default function App() {
       </div>
     </div>
   );
-          }
+}
