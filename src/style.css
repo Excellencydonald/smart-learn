@@ -1,53 +1,89 @@
-
 /* =====================================
-   SMART LEARN - NEW DASHBOARD GRAPHICS
+   SMART LEARN - DASHBOARD GRAPHICS
 ===================================== */
 
 .graphic-welcome {
+  position: relative;
   min-height: 290px;
   padding: 30px 38px;
-  background:
-    radial-gradient(circle at 70% 45%, rgba(255,255,255,.5), transparent 28%),
-    linear-gradient(110deg,#8edbff,#c8efff 48%,#36baff);
-  position: relative;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   border: 0;
+  border-radius: 24px;
+  color: white;
+  background:
+    radial-gradient(circle at 75% 40%, rgba(255,255,255,.25), transparent 30%),
+    linear-gradient(115deg,#123cba,#2867ee 55%,#783ee0);
+  box-shadow: 0 15px 35px rgba(35,65,180,.2);
 }
 
 .graphic-welcome::before {
   content: "";
   position: absolute;
-  width: 360px;
-  height: 360px;
-  right: 18%;
+  width: 350px;
+  height: 350px;
+  right: 12%;
   top: -100px;
   border-radius: 50%;
-  background: rgba(255,255,255,.25);
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
 }
 
 .welcome-copy {
   position: relative;
-  z-index: 2;
-  max-width: 52%;
+  z-index: 4;
+  max-width: 55%;
+}
+
+.hero-label {
+  display: inline-block;
+  color: #c9e6ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .graphic-welcome h1 {
+  margin: 14px 0;
+  color: white;
   font-size: clamp(29px,4vw,43px);
   line-height: 1.12;
-  color: #061b59;
 }
 
-.graphic-welcome p:not(.eyebrow) {
-  color: #12366d;
-  font-size: 15px;
+.graphic-welcome p {
   max-width: 460px;
+  color: #e2eaff;
+  font-size: 15px;
 }
 
-.graphic-welcome .primary {
-  margin-top: 18px;
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 13px 21px;
+  border: 0;
   border-radius: 30px;
-  padding: 13px 25px;
-  background: linear-gradient(100deg,#0865ed,#087fff);
+  background: white;
+  color: #2455cf;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+
+.hero-decoration {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  color: #c9e6ff;
+  font-size: 22px;
 }
 
 .hero-illustration {
@@ -61,40 +97,79 @@
   justify-content: center;
 }
 
+.hero-circle {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: 12%;
+  top: 35px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(255,255,255,.13);
+}
+
 .hero-student {
-  font-size: clamp(90px,13vw,155px);
-  filter: drop-shadow(0 12px 12px rgba(0,40,100,.15));
-  transform: translateY(10px);
+  position: absolute;
+  z-index: 2;
+  right: 25%;
+  bottom: 22px;
+  font-size: 105px;
+  filter: drop-shadow(0 12px 12px rgba(0,0,0,.2));
 }
 
 .hero-trophy {
   position: absolute;
-  right: 17%;
-  top: 22%;
-  font-size: clamp(42px,6vw,75px);
-  filter: drop-shadow(0 7px 7px rgba(0,0,0,.12));
+  z-index: 3;
+  right: 2%;
+  top: 45px;
+  font-size: 65px;
+  transform: rotate(10deg);
+}
+
+.hero-book {
+  position: absolute;
+  z-index: 3;
+  font-size: 48px;
+}
+
+.hero-book-one {
+  right: 4%;
+  bottom: 30px;
+  transform: rotate(-12deg);
+}
+
+.hero-book-two {
+  right: 55%;
+  bottom: 12px;
+  transform: rotate(10deg);
+}
+
+.hero-light {
+  position: absolute;
+  right: 50%;
+  top: 28px;
+  font-size: 38px;
 }
 
 .hero-star {
   position: absolute;
-  right: 2%;
-  top: 8%;
-  color: #ffbd00;
-  font-size: 52px;
+  z-index: 3;
+  font-size: 27px;
 }
 
-.hero-illustration strong {
-  position: absolute;
-  right: 0;
-  bottom: 18%;
-  color: #0751bd;
-  font-size: clamp(17px,2.3vw,27px);
-  font-style: italic;
-  text-align: center;
-  transform: rotate(-8deg);
+.hero-star-one {
+  right: 65%;
+  top: 55px;
 }
 
-/* Four colourful feature cards */
+.hero-star-two {
+  right: 8%;
+  bottom: 105px;
+}
+
+/* =====================================
+   DASHBOARD FEATURE CARDS
+===================================== */
 
 .dashboard-feature-grid {
   display: grid;
@@ -105,17 +180,18 @@
 .dashboard-feature {
   position: relative;
   min-height: 145px;
-  border: 0;
-  border-radius: 19px;
   padding: 17px 13px;
   display: flex;
   align-items: center;
   gap: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 19px;
   color: white;
   text-align: left;
-  overflow: hidden;
   box-shadow: 0 9px 20px rgba(20,50,120,.13);
   transition: transform .2s ease,filter .2s ease;
+  cursor: pointer;
 }
 
 .dashboard-feature:hover {
@@ -140,8 +216,8 @@
 }
 
 .dashboard-art {
-  font-size: clamp(34px,4vw,53px);
   flex-shrink: 0;
+  font-size: clamp(34px,4vw,53px);
   filter: drop-shadow(0 5px 5px rgba(0,0,0,.14));
 }
 
@@ -153,9 +229,9 @@
 
 .dashboard-feature small {
   display: block;
-  font-size: 10px;
   margin-top: 6px;
   color: rgba(255,255,255,.94);
+  font-size: 10px;
 }
 
 .round-arrow {
@@ -173,7 +249,9 @@
   font-weight: 900;
 }
 
-/* Progress and quick actions */
+/* =====================================
+   PROGRESS AND QUICK ACTIONS
+===================================== */
 
 .dashboard-lower {
   display: grid;
@@ -201,8 +279,8 @@
 
 .dashboard-box-heading h2 {
   margin: 0;
-  font: 800 19px Manrope,sans-serif;
   color: var(--text);
+  font: 800 19px Manrope,sans-serif;
 }
 
 .dashboard-box-heading > span {
@@ -221,32 +299,36 @@
 .progress-circle {
   width: min(100%,155px);
   aspect-ratio: 1;
-  border-radius: 50%;
   padding: 11px;
-  background: conic-gradient(#08c9a1 0 34%,#0875f5 34% 85%,#dce8f7 85% 100%);
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    #08c9a1 0 34%,
+    #0875f5 34% 85%,
+    #dce8f7 85% 100%
+  );
 }
 
 .progress-circle > div {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background: var(--panel);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: var(--panel);
 }
 
 .progress-circle strong {
-  font-size: 31px;
   color: var(--text);
+  font-size: 31px;
 }
 
 .progress-circle span {
-  font-size: 12px;
   color: var(--muted);
+  font-size: 12px;
 }
 
 .progress-bars {
@@ -258,16 +340,16 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 5px;
   color: var(--text);
   font-size: 12px;
-  margin-bottom: 5px;
 }
 
 .progress-track {
   height: 8px;
-  background: var(--panel2);
-  border-radius: 20px;
   overflow: hidden;
+  border-radius: 20px;
+  background: var(--panel2);
 }
 
 .progress-fill {
@@ -289,15 +371,16 @@
 
 .quick-action {
   min-height: 67px;
-  border: 0;
-  border-radius: 15px;
   padding: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
+  border: 0;
+  border-radius: 15px;
   font-size: 14px;
   font-weight: 800;
+  cursor: pointer;
   transition: transform .2s ease;
 }
 
@@ -310,19 +393,21 @@
 .quick-green { background: #d9ffdf; color: #087b35; }
 .quick-orange { background: #ffedc9; color: #9a5200; }
 
-/* Motivational banner */
+/* =====================================
+   CHAMPION BANNER
+===================================== */
 
 .champion-banner {
   min-height: 120px;
   margin-top: 19px;
   padding: 18px 25px;
-  border-radius: 20px;
   display: flex;
   align-items: center;
   gap: 18px;
+  overflow: hidden;
+  border-radius: 20px;
   color: white;
   background: linear-gradient(105deg,#b20be8,#5920ec 48%,#0875fa);
-  overflow: hidden;
   box-shadow: 0 10px 25px rgba(91,30,220,.16);
 }
 
@@ -337,8 +422,8 @@
 
 .champion-banner p {
   margin: 0;
+  color: white;
   font-size: 13px;
-  color: #fff;
 }
 
 .champion-banner button {
@@ -350,13 +435,16 @@
   color: #17234d;
   font-weight: 900;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .champion-books {
   font-size: 42px;
 }
 
-/* Mobile layout */
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
 
 @media(max-width:900px) {
   .dashboard-feature-grid {
@@ -367,6 +455,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
 
 @media(max-width:600px) {
   .graphic-welcome {
@@ -382,7 +474,7 @@
     font-size: 27px;
   }
 
-  .graphic-welcome p:not(.eyebrow) {
+  .graphic-welcome p {
     font-size: 12px;
   }
 
@@ -392,21 +484,37 @@
   }
 
   .hero-student {
+    right: 22%;
     font-size: 75px;
   }
 
+  .hero-circle {
+    width: 150px;
+    height: 150px;
+    right: 0;
+    top: 45px;
+  }
+
   .hero-trophy {
-    font-size: 34px;
+    top: 45px;
     right: 7%;
+    font-size: 34px;
+  }
+
+  .hero-book {
+    font-size: 30px;
+  }
+
+  .hero-light {
+    font-size: 27px;
   }
 
   .hero-star {
-    font-size: 29px;
+    font-size: 22px;
   }
 
-  .hero-illustration strong {
-    font-size: 13px;
-    bottom: 12%;
+  .hero-decoration {
+    font-size: 17px;
   }
 
   .dashboard-feature {
@@ -475,8 +583,8 @@
   }
 
   .quick-action {
-    font-size: 11px;
     padding: 9px 5px;
+    font-size: 11px;
   }
 
   .progress-content {
