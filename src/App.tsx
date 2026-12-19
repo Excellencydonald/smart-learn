@@ -588,7 +588,7 @@ export default function App() {
                   <button className="primary" onClick={addTask}><Plus size={17} /> Add</button>
                 </div>
                 {tasks.map((task, index) => (
-                  <div className="task" key={`\( {task}- \){index}`}>
+                  <div className="task" key={`${task}-${index}`}>
                     <span>{task}</span>
                     <button className="iconbtn danger" onClick={() => {
                       const next = tasks.filter((_, i) => i !== index);
@@ -665,7 +665,7 @@ export default function App() {
                           const selected = quizAnswers[index];
                           const correct = selected === q.answer;
                           return (
-                            <div className="answer" key={`\( {subject}- \){index}`}>
+                            <div className="answer" key={`${subject}-${index}`}>
                               <b>Question {index + 1} of {quizQuestions.length}</b>
                               <p style={{ fontSize: 16, fontWeight: 700 }}>{q.question}</p>
                               <div style={{ display: "grid", gap: 9 }}>
